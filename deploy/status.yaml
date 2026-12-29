@@ -1,0 +1,34 @@
+ui:
+  title: Halaqa status
+  header: Halaqa status
+  description: Which parts of Halaqa are working right now
+
+endpoints:
+  - name: Website
+    group: Halaqa
+    url: "http://frontend:80/"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: Backend
+    group: Halaqa
+    url: "http://backend:8080/actuator/health"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].status == UP"
+
+  - name: Database
+    group: Halaqa
+    url: "tcp://db:5432"
+    interval: 30s
+    conditions:
+      - "[CONNECTED] == true"
+
+  - name: Mailbox
+    group: Halaqa
+    url: "tcp://mailpit:1025"
+    interval: 30s
+    conditions:
+      - "[CONNECTED] == true"

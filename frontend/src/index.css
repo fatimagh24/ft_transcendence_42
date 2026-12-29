@@ -1,0 +1,571 @@
+@import './tokens.css';
+
+/* JetBrains Mono (numbers, codes, timers) is served from /fonts (public/fonts),
+   not from Google: no request to a third party (AM-11). Rules copied from Google
+   Fonts' own CSS; licence in public/fonts/jetbrains-mono-OFL.txt (SIL OFL 1.1).
+   Headings and body text use the system font (tailwind.config.js). */
+/* jetbrains-mono cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* jetbrains-mono cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* jetbrains-mono greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* jetbrains-mono vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* jetbrains-mono latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* jetbrains-mono latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --page-min-w: 360px;
+  }
+
+  :root.dark,
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+
+    /* A safety net, not a fix — every real horizontal overflow has been dealt
+       with at its source. `clip`, not `hidden`: `hidden` makes body a scroll
+       container, which silently breaks `position: sticky` on descendants, and
+       the phone topbar and the group header bar are both sticky. */
+    overflow-x: clip;
+
+    /* Below this the page scrolls sideways instead of clipping (GEN-13). */
+    min-width: var(--page-min-w);
+  }
+
+  /* Anything pinned to the viewport keeps the page's floor too: a backdrop,
+     a bottom sheet or a full-screen modal must not squeeze under the page
+     it covers. The inline-styled sheets (Select, DateField) set the same var. */
+  .fixed.inset-0,
+  .fixed.inset-x-0 {
+    min-width: var(--page-min-w);
+  }
+
+  /* One frame around a theme switch, see App.jsx (THEME-01). */
+  .no-transitions *,
+  .no-transitions *::before,
+  .no-transitions *::after {
+    transition: none !important;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--btn-primary-text);
+  }
+
+  ::-moz-selection {
+    background-color: var(--accent);
+    color: var(--btn-primary-text);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-placeholder) !important;
+    opacity: 0.9 !important;
+  }
+}
+
+/* Custom sleek hairline scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+/* Transparent track: a fixed colour painted a contrasting strip down the edge
+   of any panel not on --bg-page, which read as a broken border. */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+
+/* ============================================================================
+   Liquid Glass — Apple's VisionOS / iOS 18 Design Language
+   ----------------------------------------------------------------------------
+   Authentic liquid glass reflects and refracts what is beneath it in real
+   time. Key characteristics:
+     1. Deep optical diffusion: 28px - 32px blur + 190% saturation boost so
+        backgrounds melt into silky, vibrant fluid gradients without muddy artifacts.
+     2. Refractive surface transmission: Subtle, luminous multi-stop gradients
+        rather than flat paint washes or aggressive screen blend smudges.
+     3. Crisp specular perimeter & bevel: Dual inner highlights (bright overhead
+        lip reflection + soft bottom refraction) combined with a razor-thin
+        translucent rim stroke.
+     4. Deep, soft elevation: Multi-layered soft drop shadows that float
+        the glass above the background.
+   ============================================================================ */
+
+.glass-panel,
+.glass-panel-dark,
+.glass-control,
+.glass-control-dark {
+  isolation: isolate;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   Floating Glass Controls (bell button, hamburger, icon pills)
+   Extremely clear, luminous refraction over photos & bars.
+   ============================================================ */
+.glass-control {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.10) 55%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  backdrop-filter: blur(28px) saturate(200%) brightness(108%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(108%);
+  border: none;
+  box-shadow:
+    0 8px 24px -4px rgba(0, 0, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.10);
+  transition:
+    background 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-control:hover {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.16) 55%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border: none;
+  box-shadow:
+    0 12px 30px -4px rgba(0, 0, 0, 0.34),
+    0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.glass-control:active {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.20) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border: none;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.20);
+}
+
+/* Glass control over dark header / nav bar */
+.glass-control-dark {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%) brightness(108%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(108%);
+  border: none;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.35);
+  transition:
+    background 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-control-dark:hover {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.10) 55%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border: none;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+.glass-control-dark:active {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(0, 0, 0, 0.10) 100%
+  );
+  border: none;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.30);
+}
+
+/* ============================================================
+   Liquid Glass Popover Panels (Notifications & Menus)
+   Deep fluid diffusion, crisp bevel, translucent text legibility
+   ============================================================ */
+.glass-panel {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.80) 0%,
+    rgba(255, 255, 255, 0.70) 100%
+  );
+  backdrop-filter: blur(24px) saturate(190%) brightness(108%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%) brightness(108%);
+  border: 1px solid rgba(255, 255, 255, 0.40);
+  box-shadow:
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.60),
+    0 22px 52px -8px rgba(0, 0, 0, 0.24),
+    0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .glass-panel,
+.dark .glass-panel {
+  background: linear-gradient(
+    160deg,
+    rgba(18, 24, 38, 0.72) 0%,
+    rgba(10, 15, 26, 0.64) 100%
+  );
+  backdrop-filter: blur(24px) saturate(190%) brightness(115%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%) brightness(115%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
+    0 24px 56px -8px rgba(0, 0, 0, 0.65),
+    0 8px 20px rgba(0, 0, 0, 0.30);
+}
+
+/* Dark glass popover sitting specifically on dark navy bars */
+.glass-panel-dark {
+  background: linear-gradient(
+    160deg,
+    rgba(24, 28, 40, 0.82) 0%,
+    rgba(13, 16, 24, 0.78) 100%
+  );
+  backdrop-filter: blur(32px) saturate(200%) brightness(106%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(106%);
+  border: none;
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.60);
+}
+
+/* ---------- Child item styles inside glass panels for optical harmony ---------- */
+.glass-panel [role="menuitem"]:hover,
+.glass-panel .space-y-2 > div:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="dark"] .glass-panel [role="menuitem"]:hover,
+.dark .glass-panel [role="menuitem"]:hover,
+[data-theme="dark"] .glass-panel .space-y-2 > div:hover,
+.dark .glass-panel .space-y-2 > div:hover,
+.glass-panel-dark [role="menuitem"]:hover,
+.glass-panel-dark button:hover {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+.glass-panel .border-b {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="dark"] .glass-panel .border-b,
+.dark .glass-panel .border-b,
+.glass-panel-dark .border-b {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ---------- Accessibility: honour a request for less transparency ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel,
+  .glass-panel-dark,
+  .glass-control,
+  .glass-control-dark {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-popover, 0 10px 30px rgba(0, 0, 0, 0.18));
+    border: 1px solid var(--border);
+  }
+}
+
+/* ---------- Fallback where backdrop-filter is unsupported ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.93);
+  }
+
+  [data-theme="dark"] .glass-panel,
+  .dark .glass-panel {
+    background: rgba(22, 24, 31, 0.95);
+  }
+
+  .glass-panel-dark {
+    background: rgba(30, 33, 42, 0.92);
+  }
+
+  .glass-control {
+    background: rgba(255, 255, 255, 0.34);
+  }
+
+  .glass-control-dark {
+    background: rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Enter / exit animations                                            */
+/*                                                                    */
+/* The codebase uses the `animate-in fade-in slide-in-from-top-2`     */
+/* vocabulary in ~65 places, but that vocabulary comes from the       */
+/* `tailwindcss-animate` plugin, which is NOT installed — so every    */
+/* one of those classes was doing nothing and panels appeared without */
+/* any transition. These utilities implement the subset the app       */
+/* actually uses, the same way the plugin does: one `enter`/`exit`    */
+/* keyframe reading per-axis custom properties.                       */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .animate-in {
+    animation-name: enter;
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: backwards;
+  }
+
+  /* `duration-*` is a transition utility in core Tailwind; scope it to the
+     animation utilities so the same class also times the animation. */
+  .animate-in.duration-150 { animation-duration: 150ms; }
+  .animate-in.duration-200 { animation-duration: 200ms; }
+  .animate-in.duration-250 { animation-duration: 250ms; }
+  .animate-in.duration-300 { animation-duration: 300ms; }
+
+  .fade-in { --enter-opacity: 0; }
+
+  .zoom-in-95 { --enter-scale: 0.95; }
+
+  .slide-in-from-top-1 { --enter-translate-y: -0.25rem; }
+  .slide-in-from-top-2 { --enter-translate-y: -0.5rem; }
+  .slide-in-from-bottom-1 { --enter-translate-y: 0.25rem; }
+  .slide-in-from-bottom-2 { --enter-translate-y: 0.5rem; }
+  .slide-in-from-bottom-3 { --enter-translate-y: 0.75rem; }
+  .slide-in-from-right-4 { --enter-translate-x: 1rem; }
+}
+
+@keyframes enter {
+  from {
+    opacity: var(--enter-opacity, 1);
+    transform: translate3d(var(--enter-translate-x, 0), var(--enter-translate-y, 0), 0)
+      scale3d(var(--enter-scale, 1), var(--enter-scale, 1), 1);
+  }
+}
+
+/* Motion-sensitive users get the end state with no movement. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reveal: the panel unrolls downward from its top edge                */
+/*                                                                    */
+/* A fade with a small translate reads as "it appeared". A clip-path   */
+/* reveal shows the top row first and wipes down to the last one,      */
+/* which is what a menu dropping open should look like. The panel      */
+/* itself does not move, so text never slides under the cursor.        */
+/* ------------------------------------------------------------------ */
+@keyframes reveal-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.4;
+    transform: translateY(-4px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .reveal-down {
+    /* `backwards`, not `both`: a clip-path left behind after the animation
+       makes Chromium draw the backdrop-filter as a square behind the rounded
+       corners (GENTOP-01). Once done, the element's own radius clips again. */
+    animation: reveal-down 280ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  /* `reveal-*` sets its own animation, so a `duration-*` next to it wins. */
+  .reveal-down.duration-150 { animation-duration: 150ms; }
+  .reveal-down.duration-200 { animation-duration: 200ms; }
+  .reveal-down.duration-280 { animation-duration: 280ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-down {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* .glass-on-media — frosted glass for controls sitting ON A PHOTO     */
+/*                                                                     */
+/* glass-panel / glass-control are tuned for the app's own surfaces.   */
+/* Over a cover image the rules change: the fill has to be white (the  */
+/* photo is the dark half), the rim has to be about twice as bright as */
+/* the fill so the edge reads as glass rather than a smudge, and the   */
+/* text is always white — which only stays legible because every       */
+/* banner in the app puts a dark gradient scrim over its image first.  */
+/* ------------------------------------------------------------------ */
+.glass-on-media {
+  color: #fff;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 6px 18px -6px rgba(0, 0, 0, 0.45);
+  transition:
+    background 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-on-media:hover {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.18) 55%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 24px -6px rgba(0, 0, 0, 0.5);
+}
+
+.glass-on-media:active {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Chips at the BOTTOM of a cover sit on the page-coloured scrim, not on the
+   photo, so white text vanishes in light mode. Ink follows the theme there. */
+.glass-on-media.on-scrim {
+  color: var(--text-primary);
+}
+
+/* Without backdrop-filter the fill alone is too faint over a photo. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-on-media {
+    background: rgba(20, 22, 28, 0.6);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+}
+
+/* Number inputs use a custom -/+ stepper, so the browser's own arrows (which
+   are tiny, unstyleable and different on every platform) are hidden. */
+@layer utilities {
+  .no-spinner {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .no-spinner::-webkit-outer-spin-button,
+  .no-spinner::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The sign-in toast's countdown (Toast `prominent`): the line shrinks to nothing
+   and its animationend closes the toast; hover pauses it. Not slowed for reduced
+   motion on purpose: it is the timer, not decoration. */
+@keyframes toast-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+.toast-countdown {
+  animation-name: toast-countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}

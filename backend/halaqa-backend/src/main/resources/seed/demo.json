@@ -1,0 +1,884 @@
+{
+ "demoUser": "u-alex",
+ "people": [
+  {
+   "key": "u-alex",
+   "name": "Alex Chen",
+   "tagline": "Computer Science Senior · Systems & Distributed Algorithms",
+   "presence": "ONLINE",
+   "deleted": false
+  },
+  {
+   "key": "u-sara",
+   "name": "Sara Connor",
+   "tagline": "Software Engineering Lead · Distributed Architecture",
+   "presence": "ONLINE",
+   "deleted": false
+  },
+  {
+   "key": "u-omar",
+   "name": "Omar Farooq",
+   "tagline": "Competitive Programmer & Algorithm Enthusiast",
+   "presence": "ONLINE",
+   "deleted": false
+  },
+  {
+   "key": "u-maya",
+   "name": "Maya Lin",
+   "tagline": "Frontend Architect & Human-Computer Interaction",
+   "presence": "IDLE",
+   "deleted": false
+  },
+  {
+   "key": "u-david",
+   "name": "David Kim",
+   "tagline": "Cloud Infrastructure & DevOps Engineer",
+   "presence": "DND",
+   "deleted": false
+  },
+  {
+   "key": "u-elena",
+   "name": "Elena Rostova",
+   "tagline": "Machine Learning & Applied NLP Researcher",
+   "presence": "ONLINE",
+   "deleted": false
+  },
+  {
+   "key": "u-marcus",
+   "name": "Marcus Vance",
+   "tagline": "Sophomore building distributed systems",
+   "presence": "ONLINE",
+   "deleted": false
+  },
+  {
+   "key": "u-leila",
+   "name": "Leila Al-Mansoor",
+   "tagline": "Interested in graph theory and dynamic programming",
+   "presence": "ONLINE",
+   "deleted": false
+  },
+  {
+   "key": "u-tariq",
+   "name": "Tariq Benali",
+   "tagline": "Backend developer, relational DB query tuning",
+   "presence": "ONLINE",
+   "deleted": false
+  },
+  {
+   "key": "u-deleted-1",
+   "name": "Deleted account",
+   "tagline": "",
+   "presence": "ONLINE",
+   "deleted": true
+  }
+ ],
+ "groups": [
+  {
+   "key": "algo-401",
+   "name": "Algorithms study group",
+   "course": "CS401",
+   "category": "Computer Science",
+   "type": "Study Group",
+   "membershipType": "Request to Join",
+   "maxMembers": 8,
+   "description": "Dedicated to mastering algorithmic paradigms, asymptotic complexity, graph algorithms, and dynamic programming. We break down LeetCode medium and hard challenges weekly, conduct peer whiteboarding sessions, and prepare collaboratively for midterm and final exams with past exam paper reviews.",
+   "tags": [
+    "Algorithms",
+    "LeetCode",
+    "Dynamic Programming",
+    "Graph Theory",
+    "Data Structures"
+   ],
+   "cover": "/assets/group-algorithms.webp",
+   "accent": "sky",
+   "createdMinutesAgo": 43200,
+   "lastActiveMinutesAgo": 0,
+   "members": [
+    {
+     "key": "u-alex",
+     "role": "OWNER",
+     "joinedMinutesAgo": 43200
+    },
+    {
+     "key": "u-omar",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 36000
+    },
+    {
+     "key": "u-maya",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 28800
+    },
+    {
+     "key": "u-david",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 20160
+    },
+    {
+     "key": "u-elena",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 14400
+    }
+   ]
+  },
+  {
+   "key": "capstone-sr",
+   "name": "Capstone project team",
+   "course": "CS350",
+   "category": "Software Engineering",
+   "type": "Project Team",
+   "membershipType": "Request to Join",
+   "maxMembers": 5,
+   "description": "Engineering a resilient, real-time distributed synchronization and collaboration hub for collegiate research teams. Our technology stack includes React, TypeScript, Node.js microservices, WebSockets, and Redis. We adhere to agile sprints, test-driven workflows, and weekly prototype demos.",
+   "tags": [
+    "Full Stack",
+    "WebSockets",
+    "React",
+    "Node.js",
+    "Distributed Systems"
+   ],
+   "cover": "/assets/group-capstone.webp",
+   "accent": "violet",
+   "createdMinutesAgo": 57600,
+   "lastActiveMinutesAgo": 1440,
+   "members": [
+    {
+     "key": "u-sara",
+     "role": "OWNER",
+     "joinedMinutesAgo": 57600
+    },
+    {
+     "key": "u-alex",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 46080
+    },
+    {
+     "key": "u-maya",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 40320
+    }
+   ]
+  },
+  {
+   "key": "db-350",
+   "name": "Database systems",
+   "course": "CS320",
+   "category": "Information Systems",
+   "type": "Study Group",
+   "membershipType": "Request to Join",
+   "maxMembers": 6,
+   "description": "A collaborative study circle exploring relational algebra, ACID transaction isolation, B+ tree index structures, SQL query optimization execution plans, and modern distributed storage. We collaborate on weekly assignments and build practical PostgreSQL benchmarks.",
+   "tags": [
+    "PostgreSQL",
+    "Indexing",
+    "Query Optimization",
+    "Relational Algebra",
+    "ACID"
+   ],
+   "cover": "/assets/group-database.webp",
+   "accent": "amber",
+   "createdMinutesAgo": 34560,
+   "lastActiveMinutesAgo": 0,
+   "members": [
+    {
+     "key": "u-omar",
+     "role": "OWNER",
+     "joinedMinutesAgo": 34560
+    },
+    {
+     "key": "u-alex",
+     "role": "LEADER",
+     "joinedMinutesAgo": 31680
+    },
+    {
+     "key": "u-david",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 21600
+    },
+    {
+     "key": "u-elena",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 12960
+    }
+   ]
+  },
+  {
+   "key": "bigdata-350",
+   "name": "Big Data Pipelines",
+   "course": "DS350",
+   "category": "Data Science",
+   "type": "Study Group",
+   "membershipType": "Open to Join",
+   "maxMembers": 10,
+   "description": "Big Data Pipelines — weekly study group sessions for DS350.",
+   "tags": [
+    "Spark",
+    "Kafka",
+    "Airflow"
+   ],
+   "cover": "/assets/group-database.webp",
+   "accent": "sky",
+   "createdMinutesAgo": 312480,
+   "lastActiveMinutesAgo": 15840,
+   "members": [
+    {
+     "key": "u-tariq",
+     "role": "OWNER",
+     "joinedMinutesAgo": 418421
+    },
+    {
+     "key": "u-alex",
+     "role": "LEADER",
+     "joinedMinutesAgo": 393941
+    },
+    {
+     "key": "u-sara",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 156240
+    },
+    {
+     "key": "u-david",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 156240
+    }
+   ]
+  },
+  {
+   "key": "math-201",
+   "name": "Calculus II",
+   "course": "MATH201",
+   "category": "Mathematics",
+   "type": "Exam Prep",
+   "membershipType": "Request to Join",
+   "maxMembers": 10,
+   "description": "Mastering integration techniques, sequences, infinite series convergence tests, Taylor polynomials, and parametric curves. We work through textbook challenge problems, share curated formulas, and hold structured exam preparation sessions ahead of all midterms.",
+   "tags": [
+    "Integration",
+    "Series & Sequences",
+    "Taylor Series",
+    "Calculus",
+    "Exam Prep"
+   ],
+   "cover": "/assets/group-calculus.webp",
+   "accent": "amber",
+   "createdMinutesAgo": 86400,
+   "lastActiveMinutesAgo": 4320,
+   "members": [
+    {
+     "key": "u-marcus",
+     "role": "OWNER",
+     "joinedMinutesAgo": 86400
+    },
+    {
+     "key": "u-omar",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 43200
+    },
+    {
+     "key": "u-elena",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 43200
+    },
+    {
+     "key": "u-tariq",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 43200
+    }
+   ]
+  },
+  {
+   "key": "os-330",
+   "name": "Operating Systems",
+   "course": "CS330",
+   "category": "Computer Science",
+   "type": "Study Group",
+   "membershipType": "Open to Join",
+   "maxMembers": 12,
+   "description": "Processes, scheduling, virtual memory and file systems, one lab at a time.",
+   "tags": [
+    "Scheduling",
+    "Memory",
+    "Concurrency"
+   ],
+   "cover": "/assets/group-intro-prog.webp",
+   "accent": "sky",
+   "createdMinutesAgo": 144000,
+   "lastActiveMinutesAgo": 0,
+   "members": [
+    {
+     "key": "u-sara",
+     "role": "OWNER",
+     "joinedMinutesAgo": 144000
+    },
+    {
+     "key": "u-alex",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 393941
+    },
+    {
+     "key": "u-maya",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 72000
+    },
+    {
+     "key": "u-marcus",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 72000
+    }
+   ]
+  },
+  {
+   "key": "ml-410",
+   "name": "Machine Learning Circle",
+   "course": "CS410",
+   "category": "Data Science",
+   "type": "Study Group",
+   "membershipType": "Open to Join",
+   "maxMembers": 12,
+   "description": "Weekly notebooks on regression, trees and neural nets, plus a shared Kaggle team.",
+   "tags": [
+    "PyTorch",
+    "Regression",
+    "Kaggle"
+   ],
+   "cover": "/assets/group-database.webp",
+   "accent": "violet",
+   "createdMinutesAgo": 152640,
+   "lastActiveMinutesAgo": 2880,
+   "members": [
+    {
+     "key": "u-omar",
+     "role": "OWNER",
+     "joinedMinutesAgo": 152640
+    },
+    {
+     "key": "u-alex",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 393941
+    },
+    {
+     "key": "u-david",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 76320
+    },
+    {
+     "key": "u-tariq",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 76320
+    }
+   ]
+  },
+  {
+   "key": "ux-240",
+   "name": "UX Research Lab",
+   "course": "DES240",
+   "category": "Design",
+   "type": "Community",
+   "membershipType": "Open to Join",
+   "maxMembers": 15,
+   "description": "Plan interviews, run usability tests and turn findings into design briefs.",
+   "tags": [
+    "Interviews",
+    "Usability",
+    "Personas"
+   ],
+   "cover": "/assets/group-design.webp",
+   "accent": "rose",
+   "createdMinutesAgo": 161280,
+   "lastActiveMinutesAgo": 5760,
+   "members": [
+    {
+     "key": "u-maya",
+     "role": "OWNER",
+     "joinedMinutesAgo": 161280
+    },
+    {
+     "key": "u-elena",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 80640
+    },
+    {
+     "key": "u-leila",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 80640
+    },
+    {
+     "key": "u-omar",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 80640
+    }
+   ]
+  },
+  {
+   "key": "linalg-210",
+   "name": "Linear Algebra",
+   "course": "MATH210",
+   "category": "Mathematics",
+   "type": "Study Group",
+   "membershipType": "Open to Join",
+   "maxMembers": 12,
+   "description": "Vector spaces, eigenvalues and proofs, with a problem set walk-through every week.",
+   "tags": [
+    "Matrices",
+    "Eigenvalues",
+    "Proofs"
+   ],
+   "cover": "/assets/group-calculus.webp",
+   "accent": "amber",
+   "createdMinutesAgo": 174240,
+   "lastActiveMinutesAgo": 10080,
+   "members": [
+    {
+     "key": "u-david",
+     "role": "OWNER",
+     "joinedMinutesAgo": 174240
+    },
+    {
+     "key": "u-marcus",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 87120
+    },
+    {
+     "key": "u-sara",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 87120
+    },
+    {
+     "key": "u-maya",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 87120
+    }
+   ]
+  },
+  {
+   "key": "sec-360",
+   "name": "Security Fundamentals",
+   "course": "CS360",
+   "category": "Computer Science",
+   "type": "Project Team",
+   "membershipType": "Request to Join",
+   "maxMembers": 6,
+   "description": "A CTF team working through crypto, web and binary challenges together.",
+   "tags": [
+    "CTF",
+    "Crypto",
+    "Web Security"
+   ],
+   "cover": "/assets/group-intro-prog.webp",
+   "accent": "violet",
+   "createdMinutesAgo": 178560,
+   "lastActiveMinutesAgo": 11520,
+   "members": [
+    {
+     "key": "u-marcus",
+     "role": "OWNER",
+     "joinedMinutesAgo": 178560
+    },
+    {
+     "key": "u-tariq",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 89280
+    },
+    {
+     "key": "u-omar",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 89280
+    },
+    {
+     "key": "u-david",
+     "role": "MEMBER",
+     "joinedMinutesAgo": 89280
+    }
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "group": "algo-401",
+   "title": "Implement Bellman-Ford negative cycle test",
+   "assignee": "u-alex",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 979,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "algo-401",
+   "title": "Compare Dijkstra min-heap vs Fibonacci heap runtime",
+   "assignee": "u-omar",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 1339,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "algo-401",
+   "title": "Graph reduction proof for Problem 4",
+   "assignee": "u-maya",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 2779,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "algo-401",
+   "title": "Review group progress",
+   "assignee": "u-alex",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 7099,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "algo-401",
+   "title": "Summarise lecture 9 recurrences",
+   "assignee": "u-elena",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 5659,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "algo-401",
+   "title": "Write up the Bellman-Ford comparison",
+   "assignee": "u-alex",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 9559,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "algo-401",
+   "title": "Prepare slides for the Thursday session",
+   "assignee": "u-alex",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 13579,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "algo-401",
+   "title": "Read chapter 24 before the quiz",
+   "assignee": null,
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 5419,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "algo-401",
+   "title": "Draft literature review & citations",
+   "assignee": "u-elena",
+   "status": "DONE",
+   "dueInMinutes": -1541,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "algo-401",
+   "title": "Setup GitHub classroom repository",
+   "assignee": "u-alex",
+   "status": "DONE",
+   "dueInMinutes": -11621,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 17381
+  },
+  {
+   "group": "algo-401",
+   "title": "Collect HW3 solutions",
+   "assignee": "u-omar",
+   "status": "DONE",
+   "dueInMinutes": -4421,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 13061
+  },
+  {
+   "group": "algo-401",
+   "title": "Book the study room for Thursday",
+   "assignee": "u-maya",
+   "status": "DONE",
+   "dueInMinutes": -7301,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 14501
+  },
+  {
+   "group": "capstone-sr",
+   "title": "Prepare project proposal",
+   "assignee": "u-alex",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 1339,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "capstone-sr",
+   "title": "Draft the architecture diagram",
+   "assignee": "u-alex",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 10879,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "capstone-sr",
+   "title": "Book the sprint review room",
+   "assignee": "u-alex",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 14839,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "db-350",
+   "title": "Read research paper",
+   "assignee": "u-alex",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 4219,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  },
+  {
+   "group": "db-350",
+   "title": "Index the orders table for lab 5",
+   "assignee": "u-alex",
+   "status": "IN_PROGRESS",
+   "dueInMinutes": 12499,
+   "createdBy": "u-alex",
+   "createdMinutesAgo": 10181
+  }
+ ],
+ "files": [
+  {
+   "key": "f-1",
+   "group": "algo-401",
+   "name": "hw4_shortest_paths.pdf",
+   "contentType": "application/pdf",
+   "uploadedBy": "u-elena",
+   "source": "CHAT",
+   "minutesAgo": 39
+  },
+  {
+   "key": "f-2",
+   "group": "algo-401",
+   "name": "CLRS_ch24_notes.pdf",
+   "contentType": "application/pdf",
+   "uploadedBy": "u-alex",
+   "source": "PANEL",
+   "minutesAgo": 87
+  }
+ ],
+ "messages": [
+  {
+   "key": "c1",
+   "group": "capstone-sr",
+   "author": "u-sara",
+   "type": "text",
+   "content": "Architecture diagrams are due Thursday. Post yours in the Files panel when ready.",
+   "mentions": [],
+   "replyTo": null,
+   "file": null,
+   "minutesAgo": 20
+  },
+  {
+   "key": "c2",
+   "group": "capstone-sr",
+   "author": "u-maya",
+   "type": "text",
+   "content": "Sync engine milestone is green on CI. User testing notes coming tonight.",
+   "mentions": [],
+   "replyTo": null,
+   "file": null,
+   "minutesAgo": 5
+  },
+  {
+   "key": "d1",
+   "group": "db-350",
+   "author": "u-omar",
+   "type": "text",
+   "content": "B-tree indexing lab is up. Compare the query plans before and after adding the index.",
+   "mentions": [],
+   "replyTo": null,
+   "file": null,
+   "minutesAgo": 13
+  },
+  {
+   "key": "d2",
+   "group": "db-350",
+   "author": "u-alex",
+   "type": "text",
+   "content": "Thanks! Transaction isolation exercises are next week.",
+   "mentions": [],
+   "replyTo": null,
+   "file": null,
+   "minutesAgo": 5
+  },
+  {
+   "key": "m1",
+   "group": "algo-401",
+   "author": "u-omar",
+   "type": "text",
+   "content": "Hey everyone, I just pushed our Bellman-Ford vs Dijkstra benchmark notes to the repo. Let me know what you think!",
+   "mentions": [],
+   "replyTo": null,
+   "file": null,
+   "minutesAgo": 43
+  },
+  {
+   "key": "m2",
+   "group": "algo-401",
+   "author": "u-elena",
+   "type": "file",
+   "content": "",
+   "mentions": [],
+   "replyTo": null,
+   "file": "f-1",
+   "minutesAgo": 39
+  },
+  {
+   "key": "m3",
+   "group": "algo-401",
+   "author": "u-maya",
+   "type": "text",
+   "content": "Here is the recurrence relation for Problem 3: DP[i][w] = max(DP[i-1][w], DP[i-1][w-wt] + val).",
+   "mentions": [],
+   "replyTo": null,
+   "file": null,
+   "minutesAgo": 32
+  },
+  {
+   "key": "m4",
+   "group": "algo-401",
+   "author": "u-david",
+   "type": "text",
+   "content": "Reserved the whiteboard breakout room for today's group sync — Study Hall, Room 302 until 6. @Alex Chen can you bring the marker set?",
+   "mentions": [
+    "u-alex"
+   ],
+   "replyTo": null,
+   "file": null,
+   "minutesAgo": 25
+  },
+  {
+   "key": "m5",
+   "group": "algo-401",
+   "author": "u-alex",
+   "type": "text",
+   "content": "Thanks Omar and David! Can you verify if negative edge cycles are handled properly in Problem 3?",
+   "mentions": [],
+   "replyTo": "m1",
+   "file": null,
+   "minutesAgo": 17
+  },
+  {
+   "key": "m6",
+   "group": "algo-401",
+   "author": "u-deleted-1",
+   "type": "text",
+   "content": "I can take Problem 4 if nobody has started it.",
+   "mentions": [],
+   "replyTo": null,
+   "file": null,
+   "minutesAgo": 13
+  },
+  {
+   "key": "m7",
+   "group": "algo-401",
+   "author": "u-omar",
+   "type": "text",
+   "content": "Yes — Problem 3 rejects negative cycles before the relaxation loop, tested it last night.",
+   "mentions": [],
+   "replyTo": "m5",
+   "file": null,
+   "minutesAgo": 5
+  }
+ ],
+ "connections": [
+  {
+   "a": "u-alex",
+   "b": "u-omar",
+   "minutesAgo": 64800
+  },
+  {
+   "a": "u-alex",
+   "b": "u-maya",
+   "minutesAgo": 43200
+  },
+  {
+   "a": "u-alex",
+   "b": "u-sara",
+   "minutesAgo": 15840
+  },
+  {
+   "a": "u-alex",
+   "b": "u-tariq",
+   "minutesAgo": 57600
+  },
+  {
+   "a": "u-sara",
+   "b": "u-omar",
+   "minutesAgo": 43200
+  },
+  {
+   "a": "u-sara",
+   "b": "u-maya",
+   "minutesAgo": 20160
+  },
+  {
+   "a": "u-omar",
+   "b": "u-david",
+   "minutesAgo": 10080
+  }
+ ],
+ "connectionRequests": [
+  {
+   "from": "u-elena",
+   "to": "u-alex",
+   "minutesAgo": 180
+  },
+  {
+   "from": "u-leila",
+   "to": "u-alex",
+   "minutesAgo": 2880
+  },
+  {
+   "from": "u-alex",
+   "to": "u-david",
+   "minutesAgo": 1440
+  }
+ ],
+ "joinRequests": [
+  {
+   "group": "algo-401",
+   "user": "u-sara",
+   "minutesAgo": 120
+  },
+  {
+   "group": "algo-401",
+   "user": "u-marcus",
+   "minutesAgo": 300
+  },
+  {
+   "group": "algo-401",
+   "user": "u-leila",
+   "minutesAgo": 840
+  },
+  {
+   "group": "db-350",
+   "user": "u-tariq",
+   "minutesAgo": 480
+  }
+ ],
+ "notifications": [
+  {
+   "user": "u-alex",
+   "type": "MENTION",
+   "title": "David Kim mentioned you",
+   "group": "algo-401",
+   "actor": "u-david",
+   "targetType": "WORKSPACE",
+   "targetId": "algo-401",
+   "read": false,
+   "minutesAgo": 5
+  }
+ ]
+}

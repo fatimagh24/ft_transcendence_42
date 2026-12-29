@@ -1,0 +1,25 @@
+# The app
+{$FRONTEND_URL} {
+	tls internal
+	encode zstd gzip
+
+	@backend path /api/* /ws
+	handle @backend {
+		reverse_proxy backend:8080
+	}
+	handle {
+		reverse_proxy frontend:80
+	}
+}
+
+# The status page
+https://localhost:8444 {
+	tls internal
+	reverse_proxy status:8080
+}
+
+# The mailbox
+https://localhost:8445 {
+	tls internal
+	reverse_proxy mailpit:8025
+}

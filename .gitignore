@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Planning docs — personal notes, not part of the app.
+# No quotes: a space is literal in .gitignore, quotes are not special.
+CLAUDE.md
+.claudeignore
+.claude/
+.impeccable/
+
+.vercel
+.vercelignore
+
+# The subject; read, not shipped
+ft_transcendence.pdf
+*.env
+
+# Backups made by Docker
+/backups/

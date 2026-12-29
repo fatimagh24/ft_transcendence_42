@@ -1,0 +1,6 @@
+package com.halaqa.halaqabackend.notification.entity;
+
+/** Notification types (§10.3). */
+public enum NotificationType {
+    MESSAGES, MENTION, TASK_ASSIGNED, TASK_DUE, TASK_DELETED, FILE_REMOVED, MEMBER_LEFT, TASK_UPDATED, MEMBER_JOINED, ROLE_CHANGED, GROUP_UPDATED, FILE_ADDED, MEMBER_REMOVED, GROUP_DELETED, JOIN_REQUEST, CONNECTION
+}

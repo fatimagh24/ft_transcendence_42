@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0D131F" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <title>Halaqa</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Halaqa" />
+    <meta property="og:description" content="Study groups with chat, tasks and files." />
+    <meta property="og:image" content="/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="description" content="Study groups with chat, tasks and files." />
+    <!-- Fonts: the system font for text and headings, JetBrains Mono from our own
+         public/fonts for numbers and codes (rules in src/index.css). -->
+    <!-- Apply the saved theme before the first paint. React sets the same
+         classes later; without this the page flashes white on a dark refresh.
+         Mirrors App.jsx: dark only when signed in and not on an auth page. -->
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('halaqa_theme_pref');
+          var dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          var authed = sessionStorage.getItem('halaqa_auth') === 'true';
+          var path = location.pathname;
+          var onAuth = /^\/(signin|login|signup|verify-email|forgot-password|auth\/callback)(\/|$)/.test(path) || (!authed && path !== '/privacy' && path !== '/terms');
+          var isDark = dark && authed && !onAuth;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.setAttribute('data-theme', 'dark');
+            // The class only works once tokens.css has loaded. color-scheme makes the
+            // browser paint its default canvas dark in the meantime, instead of white.
+            document.documentElement.style.colorScheme = 'dark';
+          }
+          // Same value as --bg-page in tokens.css, which has not loaded yet: the
+          // frame before the bundle arrives is page-coloured, not white.
+          document.documentElement.style.background = isDark ? '#0B0F19' : '#F8FAFC';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg-page)] text-[var(--text-primary)] selection:bg-[var(--accent)] selection:text-[var(--btn-primary-text)] font-sans antialiased min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

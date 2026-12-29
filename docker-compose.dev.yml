@@ -1,0 +1,16 @@
+# Only for developers. Opens ports so a program on your computer can talk to the containers.
+services:
+  db:
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  mailpit:
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+
+  backend:
+    environment:
+      FRONTEND_URL: http://localhost:5173
+    ports:
+      - "127.0.0.1:8080:8080"
